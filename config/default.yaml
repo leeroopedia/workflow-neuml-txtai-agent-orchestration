@@ -1,0 +1,42 @@
+# Default Agent Orchestration Configuration
+# ==========================================
+# This file defines the default configuration for a txtai agent.
+# Customize these settings to match your use case.
+
+# LLM Model Configuration
+# -----------------------
+# Supports: Hugging Face models, llama.cpp GGUF, LiteLLM API strings
+# Examples:
+#   "Qwen/Qwen3-4B-Instruct-2507"          (local Hugging Face)
+#   "ollama/llama3"                          (Ollama via LiteLLM)
+#   "gpt-4o"                                (OpenAI via LiteLLM)
+#   "claude-sonnet-4-20250514"              (Anthropic via LiteLLM)
+model: "Qwen/Qwen3-4B-Instruct-2507"
+
+# Agent Execution Parameters
+# --------------------------
+max_steps: 10            # Maximum reasoning iterations before stopping
+maxlength: 8192          # Maximum LLM generation token length
+
+# Memory Configuration
+# --------------------
+# Set to null to disable conversational memory.
+# Set to an integer (e.g. 5) to retain that many prior exchanges.
+memory: null
+
+# Embeddings Databases
+# --------------------
+# Define one or more embeddings databases the agent can search.
+# Each entry needs a name, description, and either a path or provider/container.
+embeddings:
+  - name: "wikipedia"
+    description: "Searches a Wikipedia database"
+    provider: "huggingface-hub"
+    container: "neuml/txtai-wikipedia"
+
+# Built-in Tools
+# ---------------
+# Available: "websearch", "webview"
+builtin_tools:
+  - "websearch"
+  - "webview"

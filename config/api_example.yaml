@@ -1,0 +1,27 @@
+# API-Based Agent Configuration
+# ==============================
+# Use this configuration when running with a cloud LLM API.
+
+# LLM Model - cloud API via LiteLLM
+# Requires the appropriate API key as an environment variable:
+#   OPENAI_API_KEY, ANTHROPIC_API_KEY, etc.
+model: "gpt-4o"
+
+# Agent Execution Parameters
+max_steps: 15
+maxlength: 16384
+
+# Memory - retain last 5 exchanges for conversational context
+memory: 5
+
+# Embeddings Databases
+embeddings:
+  - name: "wikipedia"
+    description: "Searches a Wikipedia database"
+    provider: "huggingface-hub"
+    container: "neuml/txtai-wikipedia"
+
+# Built-in Tools
+builtin_tools:
+  - "websearch"
+  - "webview"
